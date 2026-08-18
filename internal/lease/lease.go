@@ -59,7 +59,7 @@ func (m *Manager) Clock() Clock { return m.clock }
 // already consistent (rows + fencing counters persisted), this just trims the
 // expired tail.
 func (m *Manager) RestartRecover(ctx context.Context) (int, error) {
-	return m.store.Sweep(context.Background(), m.clock.Now().Unix())
+	return m.store.Sweep(ctx, m.clock.Now().Unix())
 }
 
 func (m *Manager) nowSec() int64 { return m.clock.Now().Unix() }
